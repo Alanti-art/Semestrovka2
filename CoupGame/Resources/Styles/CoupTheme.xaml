@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="CoupBackgroundTop">#2A2922</Color>
+    <Color x:Key="CoupBackgroundBottom">#171613</Color>
+    <Color x:Key="CoupPanel">#2D2B24</Color>
+    <Color x:Key="CoupPanelDeep">#24221C</Color>
+    <Color x:Key="CoupPanelEdge">#4B4638</Color>
+    <Color x:Key="CoupParchmentTop">#EFE4CA</Color>
+    <Color x:Key="CoupParchmentBottom">#DCC9A4</Color>
+    <Color x:Key="CoupParchmentEdge">#8B7A58</Color>
+    <Color x:Key="CoupInk">#3B3227</Color>
+    <Color x:Key="CoupInkSoft">#6B5F4B</Color>
+    <Color x:Key="CoupGold">#C9A24A</Color>
+    <Color x:Key="CoupGoldBright">#E8C97E</Color>
+    <Color x:Key="CoupGoldDim">#8C7436</Color>
+    <Color x:Key="CoupRed">#8E2F27</Color>
+    <Color x:Key="CoupRedBright">#C44536</Color>
+    <Color x:Key="CoupText">#E9E2D1</Color>
+    <Color x:Key="CoupTextMuted">#ABA491</Color>
+    <Color x:Key="CoupTextFaint">#7E7868</Color>
+    <Color x:Key="CoupGreen">#7E9B63</Color>
+
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="{StaticResource CoupBackgroundTop}" Offset="0" />
+                    <GradientStop Color="{StaticResource CoupBackgroundBottom}" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupText}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="BrandMark" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupGoldBright}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="8" />
+    </Style>
+
+    <Style x:Key="BrandSub" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupTextFaint}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="CharacterSpacing" Value="4" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="DisplayTitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupGoldBright}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="4" />
+    </Style>
+
+    <Style x:Key="SectionCaption" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupGold}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="3" />
+    </Style>
+
+    <Style x:Key="PanelTitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupText}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="BodyMuted" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupTextMuted}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="1.25" />
+    </Style>
+
+    <Style x:Key="FieldCaption" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupInkSoft}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="2" />
+    </Style>
+
+    <Style x:Key="InkText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupInk}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="InkMuted" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupInkSoft}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style x:Key="Divider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{StaticResource CoupPanelEdge}" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
+    <Style x:Key="InkDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="#C9B78F" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
+    <Style x:Key="DarkPanel" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource CoupPanel}" />
+        <Setter Property="Stroke" Value="{StaticResource CoupPanelEdge}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="3" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DeepPanel" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource CoupPanelDeep}" />
+        <Setter Property="Stroke" Value="{StaticResource CoupPanelEdge}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="2" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ParchmentPanel" TargetType="Border">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="{StaticResource CoupParchmentTop}" Offset="0" />
+                    <GradientStop Color="{StaticResource CoupParchmentBottom}" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Stroke" Value="{StaticResource CoupParchmentEdge}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="2" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CoupButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource CoupText}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource CoupPanel}" />
+        <Setter Property="BorderColor" Value="{StaticResource CoupGoldDim}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="MinimumHeightRequest" Value="38" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.35" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="BorderColor" Value="{StaticResource CoupGold}" />
+                            <Setter Property="TextColor" Value="{StaticResource CoupGoldBright}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="TextColor" Value="#F7E9C8" />
+        <Setter Property="BackgroundColor" Value="{StaticResource CoupRed}" />
+        <Setter Property="BorderColor" Value="{StaticResource CoupGold}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Padding" Value="20,11" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.35" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource CoupRedBright}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GhostButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource CoupTextMuted}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="{StaticResource CoupPanelEdge}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="MinimumHeightRequest" Value="34" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="TextColor" Value="{StaticResource CoupGoldBright}" />
+                            <Setter Property="BorderColor" Value="{StaticResource CoupGoldDim}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ParchmentButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource CoupInk}" />
+        <Setter Property="BackgroundColor" Value="#E9DCBE" />
+        <Setter Property="BorderColor" Value="{StaticResource CoupParchmentEdge}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Padding" Value="14,9" />
+        <Setter Property="MinimumHeightRequest" Value="40" />
+    </Style>
+
+    <Style x:Key="InputFrame" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="#1E1D19" />
+        <Setter Property="Stroke" Value="{StaticResource CoupParchmentEdge}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="10,2" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="2" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CoupEntry" TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource CoupText}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource CoupTextFaint}" />
+        <Setter Property="MinimumHeightRequest" Value="42" />
+    </Style>
+
+    <Style x:Key="StatusValue" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupGoldBright}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="JournalText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CoupInk}" />
+        <Setter Property="FontFamily" Value="Georgia" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="0,3" />
+    </Style>
+
+</ResourceDictionary>

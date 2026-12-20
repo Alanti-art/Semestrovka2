@@ -1,0 +1,257 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:controls="clr-namespace:CoupGame.Controls" x:Class="CoupGame.MainPage" Shell.NavBarIsVisible="False" Title="Coup — Переворот">
+    <Grid x:Name="Viewport" IsClippedToBounds="True">
+        <Grid x:Name="DesignSurface" WidthRequest="1100" HeightRequest="700" Padding="26" HorizontalOptions="Start" VerticalOptions="Start" AnchorX="0" AnchorY="0">
+            <Grid x:Name="LoginLayout">
+                <Border x:Name="LoginPanel" Style="{StaticResource ParchmentPanel}" MaximumWidthRequest="430" HorizontalOptions="Center" VerticalOptions="Center" Padding="36,34">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="ПЕРЕВОРОТ" Style="{StaticResource DisplayTitle}" HorizontalOptions="Center"/>
+                        <Label Text="COUP · ИНТРИГИ ПРИ ДВОРЕ" Style="{StaticResource SectionCaption}" HorizontalOptions="Center"/>
+                        <BoxView Style="{StaticResource InkDivider}" Margin="0,8,0,6"/>
+                        <Label Text="ИМЯ ИГРОКА" Style="{StaticResource FieldCaption}"/>
+                        <Border Style="{StaticResource InputFrame}">
+                            <Entry x:Name="UserNameEntry" Placeholder="Например, Махо" Style="{StaticResource CoupEntry}"/>
+                        </Border>
+                        <Label Text="ПОЧТА" Style="{StaticResource FieldCaption}" Margin="0,4,0,0"/>
+                        <Border Style="{StaticResource InputFrame}">
+                            <Entry x:Name="EmailEntry" Placeholder="you@example.com" Style="{StaticResource CoupEntry}"/>
+                        </Border>
+                        <Button Text="ВОЙТИ В ИГРУ" Clicked="ConnectButton_Clicked" Style="{StaticResource PrimaryButton}" Margin="0,12,0,0"/>
+                        <Label Text="До четырёх игроков за одним столом." Style="{StaticResource InkMuted}" HorizontalOptions="Center" Margin="0,4,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+            <Grid x:Name="ChatLayout" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="16">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                    <HorizontalStackLayout Spacing="14" VerticalOptions="Center">
+                        <Label x:Name="BrandMarkLabel" Text="COUP" Style="{StaticResource BrandMark}"/>
+                        <Label x:Name="BrandSubLabel" Text="ПЕРЕВОРОТ" Style="{StaticResource BrandSub}"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Column="2" Spacing="14" VerticalOptions="Center">
+                        <Button x:Name="RulesButton" Text="?" Style="{StaticResource GhostButton}" WidthRequest="34" HeightRequest="34" Padding="0" FontSize="16" FontAttributes="Bold" SemanticProperties.Description="Правила игры" Clicked="RulesButton_Clicked">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer PointerEntered="RulesButton_PointerEntered" PointerExited="RulesButton_PointerExited"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                        <Label x:Name="UserNameLabel" FontSize="16" TextColor="{StaticResource CoupGoldBright}" VerticalOptions="Center"/>
+                        <Button Text="Выйти" Clicked="DisconnectButton_Clicked" Style="{StaticResource GhostButton}"/>
+                    </HorizontalStackLayout>
+                </Grid>
+                <Grid x:Name="LobbyPanel" Grid.Row="1" ColumnDefinitions="1.25*,1*" ColumnSpacing="16">
+                    <Border Style="{StaticResource ParchmentPanel}">
+                        <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
+                            <Label Text="01 · ЛОББИ" Style="{StaticResource SectionCaption}"/>
+                            <Label Grid.Row="1" Text="Собравшиеся" Style="{StaticResource PanelTitle}" TextColor="{StaticResource CoupInk}"/>
+                            <CollectionView x:Name="PlayersCollectionView" Grid.Row="2" BackgroundColor="Transparent">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid RowDefinitions="Auto,1" Padding="4,8">
+                                            <HorizontalStackLayout Spacing="10">
+                                                <BoxView Color="{Binding Color}" WidthRequest="12" HeightRequest="12" CornerRadius="6" VerticalOptions="Center"/>
+                                                <Label Text="{Binding Name}" Style="{StaticResource InkText}"/>
+                                            </HorizontalStackLayout>
+                                            <BoxView Grid.Row="1" Style="{StaticResource InkDivider}" Margin="0,8,0,0"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource DarkPanel}" VerticalOptions="Start">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="ПАРТИЯ" Style="{StaticResource SectionCaption}"/>
+                            <Label Text="Переворот" Style="{StaticResource PanelTitle}"/>
+                            <Label Text="Соберите двор, скрывайте роли и свергайте соперников. Побеждает последний, у кого осталась карта." Style="{StaticResource BodyMuted}"/>
+                            <BoxView Style="{StaticResource Divider}"/>
+                            <Label Text="Мест за столом: 4" Style="{StaticResource BodyMuted}"/>
+                            <Button x:Name="StartGameButton" Text="НАЧАТЬ ПАРТИЮ" Clicked="StartGameButton_Clicked" Style="{StaticResource PrimaryButton}" Margin="0,8,0,0"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <Grid x:Name="GamePanel" Grid.Row="1" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="16">
+                    <Border Grid.Row="0" Style="{StaticResource DarkPanel}" Padding="14">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="22">
+                            <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                                <Label Text="01 · СТАТУС" Style="{StaticResource SectionCaption}"/>
+                                <Label x:Name="MyCoinsLabel" Style="{StaticResource StatusValue}" FontSize="22"/>
+                                <Label x:Name="MyCardsLabel" Style="{StaticResource BodyMuted}"/>
+                            </VerticalStackLayout>
+                            <HorizontalStackLayout x:Name="MyCardsHost" Grid.Column="1" Spacing="6" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center" HorizontalOptions="End">
+                                <Label Text="ХОД" Style="{StaticResource SectionCaption}" HorizontalOptions="End"/>
+                                <Label x:Name="TurnLabel" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="End" LineBreakMode="WordWrap" MaximumWidthRequest="280" MinimumWidthRequest="90"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                    <Grid Grid.Row="1" ColumnDefinitions="1.55*,1*" ColumnSpacing="16">
+                        <Grid RowDefinitions="Auto,Auto,*" RowSpacing="14">
+                            <Border x:Name="ActionsPanel" Style="{StaticResource DarkPanel}">
+                                <VerticalStackLayout Spacing="10">
+                                    <Label Text="02 · ДЕЙСТВИЯ" Style="{StaticResource SectionCaption}"/>
+                                    <FlexLayout x:Name="ActionButtonsPanel" Wrap="Wrap">
+                                        <Button x:Name="IncomeButton" Text="Доход +1" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="IncomeButton_Clicked"/>
+                                        <Button x:Name="ForeignAidButton" Text="Помощь +2" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="ForeignAidButton_Clicked"/>
+                                        <Button x:Name="TaxButton" Text="Налог +3" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="TaxButton_Clicked"/>
+                                        <Button x:Name="CoupButton" Text="Переворот 7" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="CoupButton_Clicked"/>
+                                        <Button x:Name="AssassinateButton" Text="Убийство 3" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="AssassinateButton_Clicked"/>
+                                        <Button x:Name="StealButton" Text="Кража" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="StealButton_Clicked"/>
+                                        <Button x:Name="ExchangeButton" Text="Обмен" Style="{StaticResource CoupButton}" Margin="0,0,8,8" Clicked="ExchangeButton_Clicked"/>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border x:Name="ResponsePanel" Grid.Row="1" IsVisible="False" Style="{StaticResource ParchmentPanel}" Padding="16">
+                                <VerticalStackLayout Spacing="10">
+                                    <Label Text="ОТВЕТ" Style="{StaticResource SectionCaption}" TextColor="{StaticResource CoupRed}"/>
+                                    <Label x:Name="ResponseLabel" Style="{StaticResource InkText}" FontAttributes="Bold"/>
+                                    <FlexLayout Wrap="Wrap">
+                                        <Button x:Name="ChallengeButton" Text="Оспорить" Style="{StaticResource ParchmentButton}" Margin="0,0,8,8" Clicked="ChallengeButton_Clicked"/>
+                                        <Button x:Name="BlockButton" Text="Заблокировать" Style="{StaticResource ParchmentButton}" Margin="0,0,8,8" Clicked="BlockButton_Clicked"/>
+                                        <Button x:Name="PassButton" Text="Пропустить" Style="{StaticResource ParchmentButton}" Margin="0,0,8,8" Clicked="PassButton_Clicked"/>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border x:Name="ChooseCardPanel" Grid.Row="1" IsVisible="False" Style="{StaticResource ParchmentPanel}" Padding="16">
+                                <VerticalStackLayout Spacing="10">
+                                    <Label Text="ВЫБОР КАРТЫ" Style="{StaticResource SectionCaption}" TextColor="{StaticResource CoupRed}"/>
+                                    <Label x:Name="ChooseCardLabel" Text="Какую карту потерять?" Style="{StaticResource InkText}" FontAttributes="Bold"/>
+                                    <HorizontalStackLayout Spacing="10">
+                                        <controls:CardView x:Name="Card0View" IsVisible="False" WidthRequest="92" HeightRequest="138" Clicked="Card0Button_Clicked"/>
+                                        <controls:CardView x:Name="Card1View" IsVisible="False" WidthRequest="92" HeightRequest="138" Clicked="Card1Button_Clicked"/>
+                                        <controls:CardView x:Name="Card2View" IsVisible="False" WidthRequest="92" HeightRequest="138" Clicked="Card2Button_Clicked"/>
+                                        <controls:CardView x:Name="Card3View" IsVisible="False" WidthRequest="92" HeightRequest="138" Clicked="Card3Button_Clicked"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Row="2" Style="{StaticResource ParchmentPanel}">
+                                <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+                                    <Label Text="04 · ЖУРНАЛ" Style="{StaticResource SectionCaption}"/>
+                                    <Label Grid.Row="1" Text="Хроника двора" Style="{StaticResource PanelTitle}" FontSize="20" TextColor="{StaticResource CoupInk}"/>
+                                    <ScrollView x:Name="EventsScroll" Grid.Row="2" VerticalScrollBarVisibility="Never">
+                                        <VerticalStackLayout x:Name="EventsStack" Spacing="4">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Label Text="{Binding .}" Style="{StaticResource JournalText}"/>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </ScrollView>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <Border Grid.Column="1" Style="{StaticResource ParchmentPanel}">
+                            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+                                <Label Text="03 · ИГРОКИ" Style="{StaticResource SectionCaption}"/>
+                                <Label Grid.Row="1" Text="За столом" Style="{StaticResource PanelTitle}" FontSize="20" TextColor="{StaticResource CoupInk}"/>
+                                <ScrollView Grid.Row="2" VerticalScrollBarVisibility="Never">
+                                    <VerticalStackLayout x:Name="GamePlayersStack" Spacing="0">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid RowDefinitions="Auto,1" Padding="4,8">
+                                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                                        <BoxView Color="{Binding Color}" WidthRequest="12" HeightRequest="12" CornerRadius="6" VerticalOptions="Center"/>
+                                                        <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                                            <Label Text="{Binding Name}" Style="{StaticResource InkText}"/>
+                                                            <Label Text="{Binding Coins, StringFormat='Монет: {0}'}" Style="{StaticResource InkMuted}"/>
+                                                            <Label Text="{Binding CardsCount, StringFormat='Карт: {0}'}" Style="{StaticResource InkMuted}"/>
+                                                            <HorizontalStackLayout Spacing="4">
+                                                                <Label Text="Потеряно:" Style="{StaticResource InkMuted}" VerticalOptions="Center"/>
+                                                                <HorizontalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding LostCards}">
+                                                                    <BindableLayout.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <Image Source="{Binding Converter={StaticResource CardImageConverter}}" WidthRequest="26" HeightRequest="36" Aspect="AspectFill"/>
+                                                                        </DataTemplate>
+                                                                    </BindableLayout.ItemTemplate>
+                                                                </HorizontalStackLayout>
+                                                            </HorizontalStackLayout>
+                                                        </VerticalStackLayout>
+                                                    </Grid>
+                                                    <BoxView Grid.Row="1" Style="{StaticResource InkDivider}" Margin="0,8,0,0"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </ScrollView>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+            <Border x:Name="RulesPopup" ZIndex="20" IsVisible="False" HorizontalOptions="End" VerticalOptions="Start" Margin="0,44,8,0" MaximumWidthRequest="390" Padding="16,14" BackgroundColor="{StaticResource CoupPanelDeep}" Stroke="{StaticResource CoupGoldDim}" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="3"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.55" Radius="14" Offset="0,5"/>
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <PointerGestureRecognizer PointerEntered="RulesPopup_PointerEntered" PointerExited="RulesPopup_PointerExited"/>
+                </Border.GestureRecognizers>
+                <ScrollView MaximumHeightRequest="440" VerticalScrollBarVisibility="Never">
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="ПРАВИЛА ДВОРА" Style="{StaticResource SectionCaption}"/>
+                        <Label Text="Наведите на «?» или нажмите, чтобы закрепить панель." Style="{StaticResource BodyMuted}" FontSize="12"/>
+                        <BoxView Style="{StaticResource Divider}" Margin="0,4"/>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Доход" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (0) — +1 монета." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Иностранная помощь" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (0) — +2 монеты; блокируется Герцогом." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Налог" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (0, Герцог) — +3 монеты; можно оспорить." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Переворот" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (7) — цель теряет карту; оспорить нельзя." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Убийство" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (3, Убийца) — цель теряет карту; блокируется Контессой." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Кража" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (0, Капитан) — до 2 монет; блокируется Капитаном или Послом." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label FontSize="13" LineHeight="1.25">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Обмен" FontAttributes="Bold" TextColor="{StaticResource CoupGoldBright}"/>
+                                    <Span Text=" (0, Посол) — 2 карты из колоды, 2 вернуть; можно оспорить." TextColor="{StaticResource CoupTextMuted}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <BoxView Style="{StaticResource Divider}" Margin="0,4"/>
+                        <Label Text="При 10 и более монетах доступен только переворот. Побеждает последний, у кого осталась карта." Style="{StaticResource BodyMuted}" FontSize="12" TextColor="{StaticResource CoupTextFaint}"/>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
